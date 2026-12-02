@@ -24,6 +24,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.Start_button.clicked.connect(lambda : self.start())
         self.Next_button.clicked.connect(lambda : self.next())
         self.Submit_button.clicked.connect(lambda : self.submit())
+        self.Reset_button.clicked.connect(lambda : self.reset())
 
     def start(self):
         name = self.input_name.text().strip()
@@ -31,6 +32,8 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         scores = []
         label_list = [self.label_grade_1, self.label_grade_2, self.label_grade_3, self.label_grade_4]
         input_list = [self.input_grade_1, self.input_grade_2, self.input_grade_3, self.input_grade_4]
+        self.input_name.setEnabled(False)
+        self.input_attempts.setEnabled(False)
         if attempts >= 4:
             self.label_grade_1.show()
             self.label_grade_2.show()
@@ -57,4 +60,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         pass
 
     def submit(self):
+        pass
+
+    def reset(self):
         pass
