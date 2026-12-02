@@ -10,12 +10,12 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         super().__init__()
         self.setupUi(self)
 
-        label_list = [self.label_grade_1, self.label_grade_2, self.label_grade_3, self.label_grade_4]
-        for i in label_list:
+        self.label_list = [self.label_grade_1, self.label_grade_2, self.label_grade_3, self.label_grade_4]
+        for i in self.label_list:
             i.hide()
 
-        input_list = [self.input_grade_1, self.input_grade_2, self.input_grade_3, self.input_grade_4]
-        for i in input_list:
+        self.input_list = [self.input_grade_1, self.input_grade_2, self.input_grade_3, self.input_grade_4]
+        for i in self.input_list:
             i.hide()
 
         self.Next_button.hide()
@@ -30,8 +30,6 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         name = self.input_name.text().strip()
         attempts = int(self.input_attempts.text().strip())#add restrictions
         scores = []
-        label_list = [self.label_grade_1, self.label_grade_2, self.label_grade_3, self.label_grade_4]
-        input_list = [self.input_grade_1, self.input_grade_2, self.input_grade_3, self.input_grade_4]
         self.input_name.setEnabled(False)
         self.input_attempts.setEnabled(False)
         if attempts >= 4:
@@ -50,10 +48,11 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
                 self.Submit_button.show()
         else:
             for i in range(attempts):
-                label_list[i].show()
-                input_list[i].show()
+                self.label_list[i].show()
+                self.input_list[i].show()
             self.Start_button.hide()
             self.Submit_button.show()
+        self.error_label.setText("Enter in decimal values")
 
 
     def next(self):
@@ -63,4 +62,16 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         pass
 
     def reset(self):
-        pass
+        for i in self.label_list:
+            i.hide()
+        for i in self.input_list:
+            i.hide()
+            i.clear()
+        self.input_name.setEnabled(True)
+        self.input_name.clear()
+        self.input_attempts.setEnabled(True)
+        self.input_attempts.clear()
+        self.error_label.setText("Enter in a student's name and an integer")
+        self.Next_button.hide()
+        self.Submit_button.hide()
+        self.Start_button.show()
