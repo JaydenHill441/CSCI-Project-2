@@ -20,6 +20,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
 
         self.Next_button.hide()
         self.Submit_button.hide()
+        self.input_name.setFocus()
 
         self.Start_button.clicked.connect(lambda : self.start())
         self.Next_button.clicked.connect(lambda : self.next())
@@ -33,14 +34,9 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.input_name.setEnabled(False)
         self.input_attempts.setEnabled(False)
         if attempts >= 4:
-            self.label_grade_1.show()
-            self.label_grade_2.show()
-            self.label_grade_3.show()
-            self.label_grade_4.show()
-            self.input_grade_1.show()
-            self.input_grade_2.show()
-            self.input_grade_3.show()
-            self.input_grade_4.show()
+            for i in range(4):
+                self.label_list[i].show()
+                self.input_list[i].show()
             self.Start_button.hide()
             if attempts > 4:
                 self.Next_button.show()
@@ -62,11 +58,10 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         pass
 
     def reset(self):
-        for i in self.label_list:
-            i.hide()
-        for i in self.input_list:
-            i.hide()
-            i.clear()
+        for i in range(4):
+            self.label_list[i].hide()
+            self.input_list[i].hide()
+            self.input_list[i].clear()
         self.input_name.setEnabled(True)
         self.input_name.clear()
         self.input_attempts.setEnabled(True)
@@ -75,3 +70,4 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.Next_button.hide()
         self.Submit_button.hide()
         self.Start_button.show()
+        self.input_name.setFocus()
