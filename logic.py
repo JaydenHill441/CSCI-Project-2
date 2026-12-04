@@ -6,7 +6,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
 
     name = ""
     attempts = 0
-    count = 1
+    count = 0
     grade_list = []
 
     def __init__(self):
@@ -60,6 +60,9 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             self.input_list[i].clear()
             self.input_list[i].hide()
             self.label_list[i].hide()
+        self.count += 1
+        for i in range(4):
+            self.label_list[i].setText(f"Grade {(4 * self.count) + i + 1}:")
         if self.attempts <= 4:
             if self.attempts < 4:
                 for i in range(self.attempts):
@@ -96,6 +99,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
     def reset(self):
         for i in range(4):
             self.label_list[i].hide()
+            self.label_list[i].setText(f"Grade {i + 1}:")
             self.input_list[i].hide()
             self.input_list[i].clear()
         self.input_name.setEnabled(True)
@@ -108,5 +112,5 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.input_name.setFocus()
         self.name = ""
         self.attempts = 0
-        self.count = 1
+        self.count = 0
         self.grade_list = []
