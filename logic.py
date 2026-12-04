@@ -1,11 +1,13 @@
 from PyQt6.QtWidgets import *
 from gui import Ui_GradeAverageCalculator
-
-"""
-Add "Clear" button
-"""
+import csv
 
 class Logic(QMainWindow, Ui_GradeAverageCalculator):
+
+    name = ""
+    attempts = 0
+    grade_list = []
+
     def __init__(self):
         super().__init__()
         self.setupUi(self)
@@ -28,34 +30,67 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.Reset_button.clicked.connect(lambda : self.reset())
 
     def start(self):
-        name = self.input_name.text().strip()
-        attempts = int(self.input_attempts.text().strip())#add restrictions
-        scores = []
+        self.name = self.input_name.text().strip()
+        self.attempts = int(self.input_attempts.text().strip())  #add restrictions to input
         self.input_name.setEnabled(False)
         self.input_attempts.setEnabled(False)
-        if attempts >= 4:
+        if self.attempts >= 4:
             for i in range(4):
                 self.label_list[i].show()
                 self.input_list[i].show()
             self.Start_button.hide()
-            if attempts > 4:
+            if self.attempts > 4:
                 self.Next_button.show()
             else:
                 self.Submit_button.show()
         else:
-            for i in range(attempts):
+            for i in range(self.attempts):
                 self.label_list[i].show()
                 self.input_list[i].show()
             self.Start_button.hide()
             self.Submit_button.show()
         self.error_label.setText("Enter in decimal values")
+        self.attempts -= 4
 
 
     def next(self):
-        pass
+        for i in range(4):
+            self.grade_list.append(self.input_list[i].text())
+            self.input_list[i].clear()
+            self.input_list[i].hide()
+            self.label_list[i].hide()
+        if self.attempts <= 4:
+            if self.attempts < 4:
+                for i in range(self.attempts):
+                    self.input_list[i].show()
+                    self.label_list[i].show()
+            self.Next_button.hide()
+            self.Submit_button.show()
+        else:
+            for i in range(4):
+                self.input_list[i].show()
+                self.label_list[i].show()
+            self.attempts -= 4
 
     def submit(self):
-        pass
+        for i in range(self.attempts):
+            self.grade_list.append(self.input_list[i].text())
+        try:
+            with open("grades.csv" , 'r') as file:
+                reader = csv.reader(file)
+        except FileNotFoundError:
+            with open("grades.csv" , 'w' , newline="") as file:
+                writer = csv.writer(file , delimiter=",")
+                writer.writerow(["Name", "Grades", "Average"])
+        with open("grades.csv", 'a' , newline="") as file:
+            writer = csv.writer(file, delimiter=",")
+            average = 0
+            for i in self.grade_list:
+                average += float(i)
+            average /= len(self.grade_list)
+            writer.writerow([self.name, self.grade_list, average])
+        self.error_label.setText("Success")
+        self.reset()
 
     def reset(self):
         for i in range(4):
@@ -66,8 +101,10 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.input_name.clear()
         self.input_attempts.setEnabled(True)
         self.input_attempts.clear()
-        self.error_label.setText("Enter in a student's name and an integer")
         self.Next_button.hide()
         self.Submit_button.hide()
         self.Start_button.show()
         self.input_name.setFocus()
+        self.name = ""
+        self.attempt = 0
+        self.grade_list = []
