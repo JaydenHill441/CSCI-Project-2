@@ -6,6 +6,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
 
     name = ""
     attempts = 0
+    count = 1
     grade_list = []
 
     def __init__(self):
@@ -106,5 +107,6 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.Start_button.show()
         self.input_name.setFocus()
         self.name = ""
-        self.attempt = 0
+        self.attempts = 0
+        self.count = 1
         self.grade_list = []
