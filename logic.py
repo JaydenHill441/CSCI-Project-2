@@ -31,27 +31,36 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.Reset_button.clicked.connect(lambda : self.reset())
 
     def start(self):
-        self.name = self.input_name.text().strip()
-        self.attempts = int(self.input_attempts.text().strip())  #add restrictions to input
-        self.input_name.setEnabled(False)
-        self.input_attempts.setEnabled(False)
-        if self.attempts >= 4:
-            for i in range(4):
-                self.label_list[i].show()
-                self.input_list[i].show()
-            self.Start_button.hide()
-            if self.attempts > 4:
-                self.Next_button.show()
+        try:
+            self.name = self.input_name.text().strip()
+            if not self.name.isalnum():
+                raise TypeError
+            self.attempts = int(self.input_attempts.text().strip())  #add restrictions to input
+            self.input_name.setEnabled(False)
+            self.input_attempts.setEnabled(False)
+            if self.attempts >= 4:
+                for i in range(4):
+                    self.label_list[i].show()
+                    self.input_list[i].show()
+                self.Start_button.hide()
+                if self.attempts > 4:
+                    self.Next_button.show()
+                else:
+                    self.Submit_button.show()
             else:
+                for i in range(self.attempts):
+                    self.label_list[i].show()
+                    self.input_list[i].show()
+                self.Start_button.hide()
                 self.Submit_button.show()
-        else:
-            for i in range(self.attempts):
-                self.label_list[i].show()
-                self.input_list[i].show()
-            self.Start_button.hide()
-            self.Submit_button.show()
-        self.error_label.setText("Enter in decimal values")
-        self.attempts -= 4
+            self.error_label.setText("Enter in decimal values")
+            self.attempts -= 4
+        except ValueError:
+            self.input_attempts.clear()
+            self.error_label.setText("Enter decimal values")
+        except TypeError:
+            self.input_name.clear()
+            self.error_label.setText("Enter Alphanumeric name")
 
 
     def next(self):
