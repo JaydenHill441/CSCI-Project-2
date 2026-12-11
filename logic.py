@@ -35,7 +35,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             self.name = self.input_name.text().strip()
             if not self.name.isalnum():
                 raise TypeError
-            self.attempts = int(self.input_attempts.text().strip())  #add restrictions to input
+            self.attempts = int(self.input_attempts.text().strip())
             self.input_name.setEnabled(False)
             self.input_attempts.setEnabled(False)
             if self.attempts >= 4:
@@ -45,6 +45,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
                 self.Start_button.hide()
                 if self.attempts > 4:
                     self.Next_button.show()
+                    self.attempts -= 4
                 else:
                     self.Submit_button.show()
             else:
@@ -53,57 +54,77 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
                     self.input_list[i].show()
                 self.Start_button.hide()
                 self.Submit_button.show()
-            self.error_label.setText("Enter in decimal values")
-            self.attempts -= 4
+            self.error_label.setText("Enter numerical values")
         except ValueError:
             self.input_attempts.clear()
             self.error_label.setText("Enter decimal values")
+            self.input_attempts.setFocus()
         except TypeError:
             self.input_name.clear()
             self.error_label.setText("Enter Alphanumeric name")
+            self.input_name.setFocus()
 
 
     def next(self):
-        for i in range(4):
-            self.grade_list.append(self.input_list[i].text())
-            self.input_list[i].clear()
-            self.input_list[i].hide()
-            self.label_list[i].hide()
-        self.count += 1
-        for i in range(4):
-            self.label_list[i].setText(f"Grade {(4 * self.count) + i + 1}:")
-        if self.attempts <= 4:
-            if self.attempts < 4:
-                for i in range(self.attempts):
+        try:
+            for i in range(4):
+                if float(self.input_list[i].text()) < 0 or float(self.input_list[i].text()) > 100:
+                    raise TypeError
+                else:
+                    self.grade_list.append(float(self.input_list[i].text()))
+            for i in range(4):
+                self.input_list[i].clear()
+                self.input_list[i].hide()
+                self.label_list[i].hide()
+            self.count += 1
+            for i in range(4):
+                self.label_list[i].setText(f"Grade {(4 * self.count) + i + 1}:")
+            if self.attempts <= 4:
+                if self.attempts < 4:
+                    for i in range(self.attempts):
+                        self.input_list[i].show()
+                        self.label_list[i].show()
+                self.Next_button.hide()
+                self.Submit_button.show()
+            else:
+                for i in range(4):
                     self.input_list[i].show()
                     self.label_list[i].show()
-            self.Next_button.hide()
-            self.Submit_button.show()
-        else:
-            for i in range(4):
-                self.input_list[i].show()
-                self.label_list[i].show()
-            self.attempts -= 4
+                self.attempts -= 4
+        except ValueError:
+            self.error_label.setText("Enter Numeric Values")
+        except TypeError:
+            self.error_label.setText("Grade Values Cannot Be Below 0 Or Above 100")
 
     def submit(self):
-        for i in range(self.attempts):
-            self.grade_list.append(self.input_list[i].text())
         try:
-            with open("grades.csv" , 'r') as file:
-                reader = csv.reader(file)
-        except FileNotFoundError:
-            with open("grades.csv" , 'w' , newline="") as file:
-                writer = csv.writer(file , delimiter=",")
-                writer.writerow(["Name", "Grades", "Average"])
-        with open("grades.csv", 'a' , newline="") as file:
-            writer = csv.writer(file, delimiter=",")
-            average = 0
-            for i in self.grade_list:
-                average += float(i)
-            average /= len(self.grade_list)
-            writer.writerow([self.name, self.grade_list, average])
-        self.error_label.setText("Success")
-        self.reset()
+            for i in range(self.attempts):
+                if float(self.input_list[i].text()) < 0 or float(self.input_list[i].text()) > 100:
+                    raise TypeError
+                else:
+                    self.grade_list.append(float(self.input_list[i].text()))
+            try:
+                with open("grades.csv" , 'r') as file:
+                    reader = csv.reader(file)
+            except FileNotFoundError:
+                with open("grades.csv" , 'w' , newline="") as file:
+                    writer = csv.writer(file , delimiter=",")
+                    writer.writerow(["Name", "Grades", "Average"])
+            with open("grades.csv", 'a' , newline="") as file:
+                writer = csv.writer(file, delimiter=",")
+                average = 0
+                for i in self.grade_list:
+                    average += i
+                average = f"{average / len(self.grade_list):.2f}"
+                writer.writerow([self.name, self.grade_list, average])
+            self.error_label.setText("Success")
+            self.reset()
+        except ValueError:
+            self.error_label.setText("Enter Numeric Values")
+        except TypeError:
+            self.error_label.setText("Grade Values Cannot Be Below 0 Or Above 100")
+        except ZeroDivisionError:
+            self.error_label.setText("Enter Values")
 
     def reset(self):
         for i in range(4):
@@ -123,3 +144,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.attempts = 0
         self.count = 0
         self.grade_list = []
+        if self.error_label.text() == "Success":
+            pass
+        else:
+            self.error_label.setText("Enter in a student's name and an integer")
