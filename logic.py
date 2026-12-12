@@ -10,6 +10,10 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
     grade_list = []
 
     def __init__(self):
+        """
+        Sets up lists: label_list, input_list
+        Sets up all buttons used in gui
+        """
         super().__init__()
         self.setupUi(self)
 
@@ -31,6 +35,12 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.Reset_button.clicked.connect(lambda : self.reset())
 
     def start(self):
+        """
+        Takes data name and attempts fields from gui and uses attempts number
+        To set up the amount of grades user needs to input
+        All data entered is restricted to only allow valid input
+        With proper error message if incorrect data is input
+        """
         try:
             self.name = self.input_name.text().strip()
             if not self.name.isalnum():
@@ -66,6 +76,12 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
 
 
     def next(self):
+        """
+        Only used if attempts entered is greater than 4
+        Will cycle displaying four grade inputs at a time until all grades are entered
+        All data entered is restricted to only allow valid input
+        With proper error message if incorrect data is input
+        """
         try:
             for i in range(4):
                 if float(self.input_list[i].text()) < 0 or float(self.input_list[i].text()) > 100:
@@ -97,6 +113,13 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             self.error_label.setText("Grade Values Cannot Be Below 0 Or Above 100")
 
     def submit(self):
+        """
+        Will run when all grades are input
+        Will save name, grade list, and average to grades.csv
+        If grades.csv does not exist will create header row first before saving data
+        All data entered is restricted to only allow valid input
+        With proper error message if incorrect data is input
+        """
         try:
             for i in range(self.attempts):
                 if float(self.input_list[i].text()) < 0 or float(self.input_list[i].text()) > 100:
@@ -127,6 +150,11 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             self.error_label.setText("Enter Values")
 
     def reset(self):
+        """
+        Used when data is submitted or user clicks reset button
+        Will reset gui to a state that is identical to the initial start state
+        Unless data was submitted previously where error message at bottom of gui will remain 'Success'
+        """
         for i in range(4):
             self.label_list[i].hide()
             self.label_list[i].setText(f"Grade {i + 1}:")
