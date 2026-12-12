@@ -65,13 +65,16 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
                 self.Start_button.hide()
                 self.Submit_button.show()
             self.error_label.setText("Enter numerical values")
+            self.error_label.setStyleSheet("")
         except ValueError:
             self.input_attempts.clear()
-            self.error_label.setText("Enter decimal values")
+            self.error_label.setText("Enter an integer")
+            self.error_label.setStyleSheet("color: red;")
             self.input_attempts.setFocus()
         except TypeError:
             self.input_name.clear()
-            self.error_label.setText("Enter Alphanumeric name")
+            self.error_label.setText("Enter alphanumeric name")
+            self.error_label.setStyleSheet("color: red;")
             self.input_name.setFocus()
 
 
@@ -109,8 +112,10 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
                 self.attempts -= 4
         except ValueError:
             self.error_label.setText("Enter Numeric Values")
+            self.error_label.setStyleSheet("color: red;")
         except TypeError:
             self.error_label.setText("Grade Values Cannot Be Below 0 Or Above 100")
+            self.error_label.setStyleSheet("color: red;")
 
     def submit(self):
         """
@@ -141,13 +146,17 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
                 average = f"{average / len(self.grade_list):.2f}"
                 writer.writerow([self.name, self.grade_list, average])
             self.error_label.setText("Success")
+            self.error_label.setStyleSheet("color: green;")
             self.reset()
         except ValueError:
             self.error_label.setText("Enter Numeric Values")
+            self.error_label.setStyleSheet("color: red;")
         except TypeError:
             self.error_label.setText("Grade Values Cannot Be Below 0 Or Above 100")
+            self.error_label.setStyleSheet("color: red;")
         except ZeroDivisionError:
             self.error_label.setText("Enter Values")
+            self.error_label.setStyleSheet("color: red;")
 
     def reset(self):
         """
@@ -176,3 +185,4 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             pass
         else:
             self.error_label.setText("Enter in a student's name and an integer")
+            self.error_label.setStyleSheet("")
