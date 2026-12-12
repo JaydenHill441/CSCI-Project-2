@@ -9,7 +9,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
     count = 0
     grade_list = []
 
-    def __init__(self):
+    def __init__(self) -> None:
         """
         Sets up lists: label_list, input_list
         Sets up all buttons used in gui
@@ -34,7 +34,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
         self.Submit_button.clicked.connect(lambda : self.submit())
         self.Reset_button.clicked.connect(lambda : self.reset())
 
-    def start(self):
+    def start(self) -> None:
         """
         Takes data name and attempts fields from gui and uses attempts number
         To set up the amount of grades user needs to input
@@ -78,7 +78,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             self.input_name.setFocus()
 
 
-    def next(self):
+    def next(self) -> None:
         """
         Only used if attempts entered is greater than 4
         Will cycle displaying four grade inputs at a time until all grades are entered
@@ -117,7 +117,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             self.error_label.setText("Grade Values Cannot Be Below 0 Or Above 100")
             self.error_label.setStyleSheet("color: red;")
 
-    def submit(self):
+    def submit(self) -> None:
         """
         Will run when all grades are input
         Will save name, grade list, and average to grades.csv
@@ -158,7 +158,7 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             self.error_label.setText("Enter Values")
             self.error_label.setStyleSheet("color: red;")
 
-    def reset(self):
+    def reset(self) -> None:
         """
         Used when data is submitted or user clicks reset button
         Will reset gui to a state that is identical to the initial start state
