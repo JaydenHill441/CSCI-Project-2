@@ -129,8 +129,8 @@ class Logic(QMainWindow, Ui_GradeAverageCalculator):
             for i in range(self.attempts):
                 if float(self.input_list[i].text()) < 0 or float(self.input_list[i].text()) > 100:
                     raise TypeError
-                else:
-                    self.grade_list.append(float(self.input_list[i].text()))
+            for i in range(self.attempts):
+                self.grade_list.append(float(self.input_list[i].text()))
             try:
                 with open("grades.csv" , 'r') as file:
                     reader = csv.reader(file)
